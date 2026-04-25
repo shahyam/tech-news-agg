@@ -1,0 +1,12 @@
+{
+  "name": "tech-news-functions",
+  "version": "1.0.0",
+  "main": "index.js",
+  "engines": { "node": "20" },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.18.2",
+    "firebase-functions": "^6.0.0",
+    "rss-parser": "^3.13.0"
+  }
+}
