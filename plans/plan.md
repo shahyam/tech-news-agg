@@ -1,4 +1,4 @@
-# Plan: Real-Time Tech News Aggregator
+# Plan: Tech Radar — Real-Time Tech News Aggregator
 
 A developer-focused news aggregator that fetches live tech news from 25+ sources and serves it via a Node.js backend with a React frontend.
 
@@ -13,9 +13,9 @@ Browser (React + Vite)
                     └── X/Nitter feeds (social posts)
 ```
 
-- **Frontend**: React 19 + TypeScript + Vite, served statically
-- **Backend**: Express server on port 3001, 15-min background cache refresh
-- **Deployment**: Firebase Hosting (frontend) + Cloud Functions (backend)
+- **Frontend**: React 19 + TypeScript + Vite, served statically via Firebase Hosting
+- **Backend**: Express server, 15-min background cache refresh, deployed on Render (free tier)
+- **Deployment**: Firebase Hosting (frontend, Spark plan — always free) + Render (backend, free tier)
 
 ## News Sources
 
@@ -48,13 +48,16 @@ All, AI, Agentic, Kiro, Gemini, Claude, X Posts, Microsoft, Cloud, Cybersecurity
 
 ## Key Files
 - `server/index.js` — Express backend, all feed fetching, caching, `/api/news` + `/api/news/refresh`
-- `src/services/newsService.ts` — Frontend API client (calls `/api/news`)
+- `src/services/newsService.ts` — Frontend API client; uses `VITE_API_URL` in prod, relative `/api` in dev
 - `src/App.tsx` — UI: sidebar filters, search, news grid, article modal
 - `src/App.css` — Responsive layout: sticky sidebar (desktop), drawer (mobile)
 - `src/data/topics.json` — Filter pill definitions
-- `functions/index.js` — Firebase Cloud Function wrapper (same logic as server/index.js)
-- `firebase.json` — Firebase Hosting + Functions config
+- `firebase.json` — Firebase Hosting only (no Functions)
+- `.firebaserc` — Firebase project: tech-radar-f2952
+- `render.yaml` — Render backend service config
+- `.env.production` — `VITE_API_URL` pointing to Render service URL
 - `vite.config.ts` — Dev proxy: `/api` → `http://localhost:3001`
+- `push.bat` — Micro-commit git push helper
 
 ## Running Locally
 ```bash
@@ -62,10 +65,21 @@ npm run dev        # starts both Node server (3001) + Vite (5173) via concurrent
 npm run server     # Node server only
 ```
 
-## Deployment (Firebase)
+## Deployment
+
+### Backend → Render
 ```bash
-npm run build                  # build frontend to dist/
-cd functions && npm install    # install function deps
-firebase login
-firebase deploy                # deploy hosting + functions
+# 1. Push repo to GitHub
+# 2. Connect repo on render.com → New Web Service
+# 3. Render auto-detects render.yaml
+# 4. Copy service URL → update .env.production
 ```
+
+### Frontend → Firebase Hosting (Spark plan, free)
+```bash
+npm run build
+firebase login
+firebase deploy --only hosting
+```
+
+> Note: Render free tier spins down after 15 min of inactivity. First request after idle ~30s cold start.
