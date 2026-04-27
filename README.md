@@ -89,5 +89,11 @@ firebase deploy --only hosting
 push.bat
 ```
 
+### Full Deploy (build + Render + Firebase)
+```bat
+deploy.bat
+```
+`deploy.bat` pushes to GitHub (triggers Render backend redeploy), builds the frontend, then deploys to Firebase Hosting.
+
 ---
 © 2026 Tech Radar. Built with Kiro CLI.
