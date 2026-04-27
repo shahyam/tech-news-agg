@@ -1,4 +1,4 @@
-# Tech News Aggregator
+# Tech Radar
 
 A developer-focused news aggregator that pulls live tech news from 25+ sources into a single dark-themed UI. Built with React, TypeScript, Vite, and a Node.js backend.
 
@@ -11,7 +11,7 @@ A developer-focused news aggregator that pulls live tech news from 25+ sources i
 - **Responsive Layout** — Sticky sidebar on desktop, slide-in drawer on mobile
 - **Techy Article Modal** — Terminal-style popup with text-first layout
 - **Search** — Real-time search across title, summary, and source
-- **Firebase Deployment** — Hosting (frontend) + Cloud Functions (backend)
+- **Deployment** — Firebase Hosting (frontend) + Render (backend, free tier)
 
 ## News Sources
 
@@ -35,7 +35,7 @@ A developer-focused news aggregator that pulls live tech news from 25+ sources i
 - **Frontend**: React 19, TypeScript, Vite
 - **Backend**: Node.js, Express, rss-parser
 - **Icons**: Lucide React
-- **Deployment**: Firebase Hosting + Cloud Functions
+- **Deployment**: Firebase Hosting (frontend) + Render (backend)
 
 ## Project Structure
 
@@ -44,17 +44,17 @@ src/
   App.tsx              # UI: sidebar, search, grid, modal
   App.css              # Responsive layout styles
   services/
-    newsService.ts     # API client → GET /api/news
+    newsService.ts     # API client → GET /api/news (uses VITE_API_URL in prod)
   data/
     topics.json        # Filter pill definitions
 server/
   index.js             # Express backend, feed fetching, caching
-functions/
-  index.js             # Firebase Cloud Function wrapper
-  package.json
-firebase.json          # Firebase Hosting + Functions config
-.firebaserc            # Firebase project ID
+firebase.json          # Firebase Hosting config (frontend only)
+.firebaserc            # Firebase project: tech-radar-f2952
+render.yaml            # Render backend service config
+.env.production        # VITE_API_URL pointing to Render service
 vite.config.ts         # Dev proxy: /api → localhost:3001
+push.bat               # Micro-commit git push helper
 plans/
   plan.md              # Architecture and source documentation
   worklog.md           # Progress log
@@ -69,21 +69,25 @@ npm run dev        # starts Node server (port 3001) + Vite (port 5173)
 
 Open [http://localhost:5173](http://localhost:5173)
 
-## Deploying to Firebase
+## Deploying
 
+### Backend → Render (free)
+1. Push repo to GitHub
+2. Go to [render.com](https://render.com) → New → Web Service → connect repo
+3. Render auto-detects `render.yaml` and deploys
+4. Copy the service URL and update `.env.production`
+
+### Frontend → Firebase Hosting (free, Spark plan)
 ```bash
-# 1. Build frontend
 npm run build
-
-# 2. Install Cloud Function dependencies
-cd functions && npm install && cd ..
-
-# 3. Set your project ID in .firebaserc
-
-# 4. Login and deploy
 firebase login
-firebase deploy
+firebase deploy --only hosting
+```
+
+### Git Push (micro commits)
+```bat
+push.bat
 ```
 
 ---
-© 2026 Tech News Aggregator. Built with Kiro CLI.
+© 2026 Tech Radar. Built with Kiro CLI.
