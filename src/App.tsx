@@ -5,6 +5,8 @@ import topicsData from './data/topics.json'
 import { getAllArticles, refreshArticles } from './services/newsService'
 import type { Article } from './services/newsService'
 
+const ALL_TOPICS = ['All', ...topicsData]
+
 function App() {
   const [query, setQuery] = useState('')
   const [selectedTopic, setSelectedTopic] = useState('All')
@@ -13,7 +15,7 @@ function App() {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
-  const topics = ['All', ...topicsData]
+  const topics = ALL_TOPICS
 
   const fetchArticles = async () => {
     setLoading(true)
@@ -58,16 +60,15 @@ function App() {
 
         results = results
           .filter(a =>
-            a.topics.includes(selectedTopic) ||
+            a.topics.some(tp => tp.toLowerCase() === t) ||
             a.title.toLowerCase().includes(t) ||
             a.summary.toLowerCase().includes(t) ||
             a.source.toLowerCase().includes(t) ||
             (sourcesForTopic?.some(s => a.source.toLowerCase().includes(s)) ?? false)
           )
           .sort((a, b) => {
-            // Score: topic tag match = 3, source match = 2, text match = 1
             const score = (art: typeof a) => {
-              if (art.topics.includes(selectedTopic)) return 3
+              if (art.topics.some(tp => tp.toLowerCase() === t)) return 3
               if (art.source.toLowerCase().includes(t) || sourcesForTopic?.some(s => art.source.toLowerCase().includes(s))) return 2
               return 1
             }
@@ -195,7 +196,11 @@ function App() {
                     src={article.imageUrl}
                     alt={article.title}
                     className="card-image"
-                    onError={e => { (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(article.source)}&background=1a1a2e&color=7c3aed&size=200` }}
+                    onError={e => {
+                      const img = e.target as HTMLImageElement;
+                      img.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(article.source)}&background=1a1a2e&color=7c3aed&size=200`;
+                      img.classList.add('fallback');
+                    }}
                   />
                   <div className="card-content">
                     <span className="card-topic">{article.topics?.[0] || 'Tech'}</span>
