@@ -38,3 +38,5 @@ Tracking the progress and resource usage of the Tech News Aggregator project.
 | 2026-04-27 | Frontend API URL | Completed | newsService.ts uses VITE_API_URL env var in production; falls back to relative /api in dev. Added .env.production with Render URL. |
 | 2026-04-27 | Firebase Hosting Only | Completed | Removed Cloud Functions rewrite from firebase.json; hosting-only config for Spark plan. |
 | 2026-04-27 | Micro-commit Push Script | Completed | Created push.bat — auto-creates .gitignore if missing, commits each changed/new file individually, pushes to origin. |
+| 2026-04-27 | Backend Deployed to Render | Completed | Live at https://tech-news-agg.onrender.com — serving /api/news and /api/news/refresh. |
+| 2026-04-27 | Frontend Deployed to Firebase | Completed | Live on Firebase Hosting (tech-radar-f2952). VITE_API_URL points to Render backend. Full stack live. |
