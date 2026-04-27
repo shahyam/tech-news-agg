@@ -12,7 +12,11 @@ dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# Environment files
+.env
+.env.local
+.env.*.local
+# .env.production is intentionally tracked (no secrets, public Render URL only)
 .vscode/*
 !.vscode/extensions.json
 .idea
