@@ -40,3 +40,7 @@ Tracking the progress and resource usage of the Tech News Aggregator project.
 | 2026-04-27 | Micro-commit Push Script | Completed | Created push.bat — auto-creates .gitignore if missing, commits each changed/new file individually, pushes to origin. |
 | 2026-04-27 | Backend Deployed to Render | Completed | Live at https://tech-news-agg.onrender.com — serving /api/news and /api/news/refresh. |
 | 2026-04-27 | Frontend Deployed to Firebase | Completed | Live on Firebase Hosting (tech-radar-f2952). VITE_API_URL points to Render backend. Full stack live. |
+| 2026-04-27 | Card Image Size Reduced | Completed | Real images reduced to 100×100px; fallback avatars (no image) reduced to 56×56px circular. |
+| 2026-04-27 | Filter Bug Fix | Completed | Moved topics array outside component; fixed case-insensitive topic matching (includes → some+toLowerCase). |
+| 2026-04-27 | Google Cloud Blog Sort Fix | Completed | Articles with missing RSS date no longer get current timestamp; fallback changed to epoch so they sort to bottom. |
+| 2026-04-27 | Deploy Script | Completed | Created deploy.bat — git push (triggers Render redeploy) + npm run build + firebase deploy --only hosting. |
