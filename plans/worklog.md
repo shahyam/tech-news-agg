@@ -31,3 +31,10 @@ Tracking the progress and resource usage of the Tech News Aggregator project.
 | 2026-04-25 | Filter Relevance Sorting | Completed | Filtered results sorted by relevance score (topic tag > source > text match) then date. |
 | 2026-04-25 | Source Diversity (All view) | Completed | Round-robin interleaving by source prevents any single publisher dominating the feed. |
 | 2026-04-25 | Firebase Deployment Setup | Completed | Created firebase.json, .firebaserc, functions/index.js (Cloud Function), functions/package.json. |
+| 2026-04-27 | Firebase Project ID Set | Completed | Updated .firebaserc with project ID tech-radar-f2952. |
+| 2026-04-27 | Package Name Updated | Completed | Renamed package from helloworld to tech-radar in package.json and package-lock.json. |
+| 2026-04-27 | Deployment Architecture Change | Completed | Dropped Firebase Cloud Functions (requires Blaze plan). Backend moved to Render (free tier). Firebase Hosting used for frontend only (Spark plan, always free). |
+| 2026-04-27 | Render Config | Completed | Added render.yaml for backend auto-deploy. PORT now uses process.env.PORT for Render compatibility. |
+| 2026-04-27 | Frontend API URL | Completed | newsService.ts uses VITE_API_URL env var in production; falls back to relative /api in dev. Added .env.production with Render URL. |
+| 2026-04-27 | Firebase Hosting Only | Completed | Removed Cloud Functions rewrite from firebase.json; hosting-only config for Spark plan. |
+| 2026-04-27 | Micro-commit Push Script | Completed | Created push.bat — auto-creates .gitignore if missing, commits each changed/new file individually, pushes to origin. |
