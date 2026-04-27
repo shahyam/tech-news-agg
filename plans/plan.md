@@ -67,7 +67,13 @@ npm run server     # Node server only
 
 ## Deployment
 
-### Backend → Render
+### Full Deploy (build + Render + Firebase)
+```bat
+deploy.bat
+```
+Runs in order: git push (triggers Render redeploy) → `npm run build` → `firebase deploy --only hosting`.
+
+### Backend → Render (auto-deploy on push)
 ```bash
 # 1. Push repo to GitHub
 # 2. Connect repo on render.com → New Web Service
