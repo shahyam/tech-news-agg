@@ -46,6 +46,22 @@ const RSS_FEEDS = [
   { name: 'Fireship',           url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA', forceTopic: 'Videos' },
   { name: 'Theo (t3.gg)',       url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA', forceTopic: 'Videos' },
   { name: 'AWS Events',         url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCd6MoB9NC6uYN2grvUNT-Zg', forceTopic: 'Videos' },
+
+  // Medium publications
+  { name: 'Medium - Technology',  url: 'https://medium.com/feed/tag/technology' },
+  { name: 'Medium - AI',          url: 'https://medium.com/feed/tag/artificial-intelligence', forceTopic: 'AI' },
+  { name: 'Medium - Programming', url: 'https://medium.com/feed/tag/programming',             forceTopic: 'Dev Tools' },
+  { name: 'Medium - Web Dev',     url: 'https://medium.com/feed/tag/web-development',         forceTopic: 'Web Dev' },
+  { name: 'Towards Data Science', url: 'https://towardsdatascience.com/feed',                 forceTopic: 'AI' },
+  { name: 'Better Programming',   url: 'https://betterprogramming.pub/feed',                  forceTopic: 'Dev Tools' },
+
+  // Other quality tech blogs
+  { name: 'InfoQ',                url: 'https://feed.infoq.com/' },
+  { name: 'DZone',                url: 'https://feeds.dzone.com/home' },
+  { name: 'Hacker Noon',          url: 'https://hackernoon.com/feed' },
+  { name: 'freeCodeCamp',         url: 'https://www.freecodecamp.org/news/rss/',              forceTopic: 'Dev Tools' },
+  { name: 'The New Stack',        url: 'https://thenewstack.io/feed/' },
+  { name: 'SitePoint',            url: 'https://www.sitepoint.com/feed/',                     forceTopic: 'Web Dev' },
 ];
 
 const X_HANDLES = [
