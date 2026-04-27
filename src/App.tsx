@@ -58,7 +58,7 @@ function App() {
         }
         const sourcesForTopic = sourceGroups[selectedTopic]
 
-        results = results
+        const sorted = results
           .filter(a =>
             a.topics.some(tp => tp.toLowerCase() === t) ||
             a.title.toLowerCase().includes(t) ||
@@ -74,9 +74,25 @@ function App() {
             }
             const diff = score(b) - score(a)
             if (diff !== 0) return diff
-            // Within same score bucket, keep newest first
             return new Date(b.date).getTime() - new Date(a.date).getTime()
           })
+
+        // Interleave by source so no single source floods the top
+        const bySource = new Map<string, typeof sorted>()
+        for (const a of sorted) {
+          if (!bySource.has(a.source)) bySource.set(a.source, [])
+          bySource.get(a.source)!.push(a)
+        }
+        const queues = Array.from(bySource.values())
+        const interleaved: typeof sorted = []
+        let added = true
+        while (added) {
+          added = false
+          for (const q of queues) {
+            if (q.length > 0) { interleaved.push(q.shift()!); added = true }
+          }
+        }
+        results = interleaved
       }
     } else {
       // "All" view: interleave by source so no single source dominates
